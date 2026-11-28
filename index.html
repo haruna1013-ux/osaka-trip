@@ -118,7 +118,6 @@
     .schedule-title { font-size: 14px; font-weight: 700; color: var(--navy); margin: 0 0 3px; }
     .schedule-note { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.45; }
 
-    /* 고대비 수정·삭제 액션 버튼 (iOS Safari 터치 최적화) */
     .action-row {
       display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
     }
@@ -132,7 +131,6 @@
       border-color: #fecdd3; background: #fff1f2; color: var(--danger);
     }
 
-    /* AI Receipt Box */
     .ai-receipt-banner {
       background: linear-gradient(135deg, #fff0f6 0%, #f3f0ff 100%);
       border: 1.5px dashed var(--pink-400);
@@ -555,7 +553,7 @@
       <button type="button" class="pill-btn" onclick="closeModal('sheet-modal')">✕</button>
     </div>
     <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 10px;">
-      Apps Script <strong>새 배포</strong> 후 발급받은 웹 앱 URL을 입력하면 3인 실시간 동기화와 AI 영수증 분석이 함께 작동합니다.
+      기본 웹 앱 URL이 자동 연결되어 있어 3인 실시간 동기화와 AI 영수증 분석이 바로 작동합니다.
     </p>
     <input type="url" id="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:10px;" />
     <div class="form-grid">
@@ -566,6 +564,8 @@
 </div>
 
 <script>
+const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxfsZhuV1TLCFvq19vOJpG307AUTG7va984q9WZjRnNWIJT0rIH2RNwG2Xsh0xr8HAe9g/exec';
+
 const DEFAULT_SCHEDULES = [
   { id: 's1', day: 1, time: '14:20', title: '김해국제공항 도착 & 출국 수속', note: '제주항공 7C1353 (17:00 출발) · 좌석 14A·14B·14C 확인' },
   { id: 's2', day: 1, time: '18:15', title: '간사이 공항 T1 도착 & 입국심사', note: '비짓재팬웹 QR 준비 후 난카이 공항급행 탑승' },
@@ -594,7 +594,7 @@ let state = {
   currentDay: 1,
   members: ['정민', '동생1', '동생2'],
   exchangeRate: 8.40,
-  sheetUrl: localStorage.getItem('osaka_sheet_url') || '',
+  sheetUrl: localStorage.getItem('osaka_sheet_url') || DEFAULT_SHEET_URL,
   schedules: [],
   expenses: [],
   shopping: [],
@@ -681,6 +681,9 @@ function loadLocalState() {
     if (saved) state = { ...state, ...saved };
   } catch (e) {}
 
+  if (!state.sheetUrl || !String(state.sheetUrl).trim()) {
+    state.sheetUrl = DEFAULT_SHEET_URL;
+  }
   if (!Array.isArray(state.members) || state.members.length !== 3) {
     state.members = ['정민', '동생1', '동생2'];
   }
@@ -849,13 +852,7 @@ async function handleReceiptUpload(event) {
   const file = event.target.files?.[0];
   if (!file) return;
 
-  if (!state.sheetUrl) {
-    showToast('먼저 상단 [☁️ 시트]에서 Apps Script URL을 등록해 주세요!');
-    openSheetModal();
-    event.target.value = '';
-    return;
-  }
-
+  const targetUrl = state.sheetUrl || DEFAULT_SHEET_URL;
   const label = document.getElementById('receipt-upload-label');
   const statusBox = document.getElementById('receipt-status-box');
   label.style.opacity = '0.6';
@@ -864,7 +861,7 @@ async function handleReceiptUpload(event) {
 
   try {
     const base64Data = await compressImageFile(file, 1080, 0.8);
-    const res = await fetch(state.sheetUrl, {
+    const res = await fetch(targetUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
@@ -1295,7 +1292,6 @@ function saveSettings() {
   const rate = Number(document.getElementById('rate-input').value) || 8.40;
   const newMembers = [m0, m1, m2];
 
-  // 멤버 이름 변경 시 기존 가계부 결제자 이름도 자동 연동
   state.expenses.forEach(ex => {
     const oldIdx = oldMembers.indexOf(ex.payer);
     if (oldIdx > -1) {
@@ -1313,12 +1309,13 @@ function saveSettings() {
 }
 
 function openSheetModal() {
-  document.getElementById('sheet-url-input').value = state.sheetUrl || '';
+  document.getElementById('sheet-url-input').value = state.sheetUrl || DEFAULT_SHEET_URL;
   document.getElementById('sheet-modal').classList.add('open');
 }
 
 function saveSheetUrl() {
-  state.sheetUrl = document.getElementById('sheet-url-input').value.trim();
+  const val = document.getElementById('sheet-url-input').value.trim();
+  state.sheetUrl = val || DEFAULT_SHEET_URL;
   localStorage.setItem('osaka_sheet_url', state.sheetUrl);
   closeModal('sheet-modal');
   syncNow(true);
@@ -1334,10 +1331,10 @@ function resetSchedules() {
 }
 
 async function syncNow(forceSettingsRefresh = false) {
-  if (!state.sheetUrl) return;
+  const targetUrl = state.sheetUrl || DEFAULT_SHEET_URL;
   setSyncStatus('syncing', '동기화 중');
   try {
-    const res = await fetch(state.sheetUrl, {
+    const res = await fetch(targetUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'sync', data: state })
@@ -1373,9 +1370,9 @@ async function syncNow(forceSettingsRefresh = false) {
 }
 
 async function pushSync() {
-  if (!state.sheetUrl) return;
+  const targetUrl = state.sheetUrl || DEFAULT_SHEET_URL;
   try {
-    await fetch(state.sheetUrl, {
+    await fetch(targetUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'sync', data: state })
@@ -1421,7 +1418,7 @@ function renderAll(updateInputs = true) {
 
 loadLocalState();
 renderAll(true);
-if (state.sheetUrl) syncNow(true);
+syncNow(false);
 </script>
 </body>
 </html>
