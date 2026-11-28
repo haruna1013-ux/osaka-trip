@@ -19,24 +19,26 @@
       --pink-400: #f4729b;
       --pink-500: #e64980;
       --navy: #1e293b;
-      --text: #27272a;
-      --muted: #71717a;
+      --text: #18181b;
+      --muted: #52525b;
       --border: #f3e5ea;
-      --green: #10b981;
+      --green: #059669;
+      --danger: #e11d48;
       --shadow: 0 4px 16px rgba(230, 73, 128, 0.08);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(230, 73, 128, 0.15); }
+    button, label { touch-action: manipulation; cursor: pointer; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
       word-break: keep-all;
     }
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(255, 248, 250, 0.92);
+      background: rgba(255, 248, 250, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
@@ -52,9 +54,9 @@
     .brand p { margin: 1px 0 0; font-size: 11px; color: var(--muted); }
     .header-actions { display: flex; align-items: center; gap: 6px; }
     .pill-btn {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+      border: 1px solid #e4d4da; background: #fff; color: var(--text);
+      border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px;
     }
     .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #d4d4d8; }
     .sync-dot.online { background: var(--green); }
@@ -69,7 +71,7 @@
       border-radius: 18px; padding: 14px; margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .card-title { font-size: 14px; font-weight: 800; color: var(--navy); margin: 0; }
     .badge {
       font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
@@ -77,7 +79,7 @@
     }
 
     .flight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .flight-box { background: #fafafa; border: 1px solid #f1f1f4; border-radius: 12px; padding: 9px; }
+    .flight-box { background: #fafafa; border: 1px solid #ececef; border-radius: 12px; padding: 9px; }
     .flight-box small { display: block; font-size: 10px; color: var(--muted); margin-bottom: 2px; }
     .flight-box strong { font-size: 12px; color: var(--navy); }
     .hotel-row {
@@ -91,7 +93,7 @@
     }
     .day-btn {
       border: none; background: transparent; border-radius: 10px; padding: 8px 4px;
-      font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+      font-size: 12px; font-weight: 700; color: var(--muted);
     }
     .day-btn span { display: block; font-size: 10px; font-weight: 500; margin-top: 2px; }
     .day-btn.active { background: #fff; color: var(--pink-500); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
@@ -101,11 +103,11 @@
       background: #fff; border: 1px solid var(--border); border-radius: 15px;
       padding: 12px; margin-bottom: 8px;
     }
-    .schedule-item.done { opacity: 0.58; background: #fcfcfd; }
+    .schedule-item.done { opacity: 0.62; background: #fcfcfd; }
     .check-circle {
-      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--pink-200);
-      background: #fff; flex-shrink: 0; margin-top: 2px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; font-size: 12px; color: #fff;
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--pink-400);
+      background: #fff; flex-shrink: 0; margin-top: 2px;
+      display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff;
     }
     .schedule-item.done .check-circle { background: var(--pink-400); border-color: var(--pink-400); }
     .schedule-body { flex: 1; min-width: 0; }
@@ -115,10 +117,19 @@
     }
     .schedule-title { font-size: 14px; font-weight: 700; color: var(--navy); margin: 0 0 3px; }
     .schedule-note { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.45; }
-    .icon-actions { display: flex; gap: 4px; }
-    .icon-btn {
-      border: none; background: #f8f9fa; border-radius: 8px; width: 28px; height: 28px;
-      cursor: pointer; font-size: 12px; color: var(--muted);
+
+    /* 고대비 수정·삭제 액션 버튼 (iOS Safari 터치 최적화) */
+    .action-row {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+    }
+    .act-btn {
+      border: 1px solid #d4d4d8; background: #f4f4f5; color: #18181b;
+      border-radius: 8px; padding: 6px 9px; min-height: 32px;
+      font-size: 11px; font-weight: 800; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    }
+    .act-btn.del {
+      border-color: #fecdd3; background: #fff1f2; color: var(--danger);
     }
 
     /* AI Receipt Box */
@@ -131,43 +142,43 @@
     .camera-btn {
       background: linear-gradient(135deg, var(--pink-500), #d6336c);
       color: #fff; border: none; border-radius: 12px; padding: 10px 14px;
-      font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      font-size: 13px; font-weight: 800; white-space: nowrap;
       box-shadow: 0 4px 12px rgba(230, 73, 128, 0.25);
       display: inline-flex; align-items: center; gap: 4px;
     }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     input, select, textarea {
-      width: 100%; border: 1px solid #e4e4e7; border-radius: 11px;
-      padding: 9px 11px; font-size: 13px; font-family: inherit; background: #fff;
+      width: 100%; border: 1px solid #d4d4d8; border-radius: 11px;
+      padding: 10px 11px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--pink-400); }
     .primary-btn {
-      width: 100%; border: none; border-radius: 12px; padding: 11px;
-      background: var(--navy); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
+      width: 100%; border: none; border-radius: 12px; padding: 12px;
+      background: var(--navy); color: #fff; font-size: 14px; font-weight: 800;
     }
     .primary-btn.pink { background: var(--pink-500); }
 
     .item-chip-list {
-      background: #fafafa; border: 1px solid #eee; border-radius: 11px;
+      background: #fafafa; border: 1px solid #e4e4e7; border-radius: 11px;
       padding: 8px 10px; margin: 8px 0; font-size: 12px;
     }
     .item-row-edit {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 4px 0; border-bottom: 1px dashed #e5e7eb;
+      padding: 5px 0; border-bottom: 1px dashed #e5e7eb;
     }
     .item-row-edit:last-child { border-bottom: none; }
 
     .expense-card {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 11px 12px; margin-bottom: 8px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
     }
     .receipt-tag {
       display: inline-flex; align-items: center; gap: 4px;
-      background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe;
-      border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700;
-      margin-top: 5px; cursor: pointer;
+      background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe;
+      border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700;
+      margin-top: 6px;
     }
 
     .photo-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -180,7 +191,7 @@
 
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
@@ -188,13 +199,13 @@
     .nav-btn {
       border: none; background: transparent; display: flex; flex-direction: column;
       align-items: center; gap: 3px; font-size: 11px; font-weight: 700;
-      color: var(--muted); cursor: pointer; padding: 4px 0;
+      color: var(--muted); padding: 4px 0;
     }
     .nav-btn.active { color: var(--pink-500); }
     .nav-btn .ico { font-size: 19px; line-height: 1; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
       z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
@@ -204,7 +215,7 @@
     }
     .toast {
       position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-      background: rgba(30, 41, 59, 0.94); color: #fff; padding: 9px 16px;
+      background: rgba(24, 24, 27, 0.95); color: #fff; padding: 10px 16px;
       border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 80;
       display: none; white-space: nowrap;
     }
@@ -221,11 +232,11 @@
     </div>
   </div>
   <div class="header-actions">
-    <button class="pill-btn" onclick="openSheetModal()">
+    <button type="button" class="pill-btn" onclick="openSheetModal()">
       <span class="sync-dot" id="sync-dot"></span>
       <span id="sync-label">☁️ 시트</span>
     </button>
-    <button class="pill-btn" onclick="syncNow()">🔄</button>
+    <button type="button" class="pill-btn" onclick="syncNow(true)">🔄</button>
   </div>
 </header>
 
@@ -254,15 +265,15 @@
           <small style="font-size:11px;color:var(--muted);display:block;">숙소 (3연박 · 닛폰바시 도보 4분)</small>
           <strong style="font-size:13px;">오사카 주오구 고즈 3초메 12-4</strong>
         </div>
-        <button class="pill-btn" onclick="copyText('3-chōme-12-4 Kōzu, Chuo-ku, Osaka')">📋 주소복사</button>
+        <button type="button" class="pill-btn" onclick="copyText('3-chōme-12-4 Kōzu, Chuo-ku, Osaka')">📋 주소복사</button>
       </div>
     </div>
 
     <div class="day-tabs" id="day-tabs">
-      <button class="day-btn active" onclick="selectDay(1)">Day 1<span>3/10(수)</span></button>
-      <button class="day-btn" onclick="selectDay(2)">Day 2<span>3/11(목)</span></button>
-      <button class="day-btn" onclick="selectDay(3)">Day 3<span>3/12(금)</span></button>
-      <button class="day-btn" onclick="selectDay(4)">Day 4<span>3/13(토)</span></button>
+      <button type="button" class="day-btn active" onclick="selectDay(1)">Day 1<span>3/10(수)</span></button>
+      <button type="button" class="day-btn" onclick="selectDay(2)">Day 2<span>3/11(목)</span></button>
+      <button type="button" class="day-btn" onclick="selectDay(3)">Day 3<span>3/12(금)</span></button>
+      <button type="button" class="day-btn" onclick="selectDay(4)">Day 4<span>3/13(토)</span></button>
     </div>
 
     <div class="card-header" style="padding:0 2px;">
@@ -270,15 +281,14 @@
         <small id="day-subtitle" style="font-size:11px;font-weight:800;color:var(--pink-500);">DAY 1 · 3월 10일 (수)</small>
         <h3 id="day-headline" style="margin:2px 0 0;font-size:15px;">간사이 도착 → 숙소 체크인 & 마트 장보기</h3>
       </div>
-      <button class="pill-btn" style="background:var(--navy);color:#fff;" onclick="openScheduleModal()">+ 일정 추가</button>
+      <button type="button" class="pill-btn" style="background:var(--navy);color:#fff;border:none;" onclick="openScheduleModal()">+ 일정 추가</button>
     </div>
 
     <div id="schedule-list"></div>
   </section>
 
-  <!-- 2. 가계부 탭 (AI 영수증 스캔 포함) -->
+  <!-- 2. 가계부 탭 -->
   <section id="tab-ledger" class="tab-section">
-    <!-- AI 영수증 스캔 배너 -->
     <div class="ai-receipt-banner">
       <div class="ai-receipt-top">
         <div>
@@ -295,7 +305,6 @@
       <div id="receipt-status-box" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--pink-200);font-size:12px;"></div>
     </div>
 
-    <!-- 지출 입력 폼 -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">💴 지출 기록하기</h2>
@@ -328,7 +337,6 @@
         </select>
       </div>
 
-      <!-- 영수증 추출 품목 미리보기 및 수정 영역 -->
       <div id="draft-items-box" class="item-chip-list" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <strong style="color:var(--navy);">📋 인식된 영수증 품목 (<span id="draft-item-count">0</span>개)</strong>
@@ -339,10 +347,9 @@
 
       <input type="hidden" id="exp-receipt-url" />
       <input type="hidden" id="exp-receipt-drive" />
-      <button class="primary-btn pink" onclick="saveExpense()">가계부에 저장하기</button>
+      <button type="button" class="primary-btn pink" onclick="saveExpense()">가계부에 저장하기</button>
     </div>
 
-    <!-- 1/N 정산 요약 -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">🤝 1/N 공동경비 정산 요약</h2>
@@ -351,7 +358,6 @@
       <div id="settlement-summary" style="font-size:13px;line-height:1.6;"></div>
     </div>
 
-    <!-- 지출 내역 목록 -->
     <div id="expense-list"></div>
   </section>
 
@@ -366,7 +372,7 @@
         <input type="text" id="shop-name" placeholder="살 물건 (예: 퍼펙트휩, 동전파스)" />
         <input type="number" id="shop-price" placeholder="예상가 (엔 ¥)" inputmode="numeric" />
       </div>
-      <button class="primary-btn" onclick="addShoppingItem()">쇼핑 리스트 추가</button>
+      <button type="button" class="primary-btn" onclick="addShoppingItem()">쇼핑 리스트 추가</button>
     </div>
     <div id="shopping-list"></div>
   </section>
@@ -390,7 +396,7 @@
       </div>
       <input type="file" id="photo-file" accept="image/*" style="margin-bottom:8px;" />
       <textarea id="photo-memo" rows="2" placeholder="사진 아래에 남길 메모를 입력하세요"></textarea>
-      <button class="primary-btn pink" style="margin-top:8px;" onclick="uploadAlbumPhoto()">사진 + 메모 올리기</button>
+      <button type="button" class="primary-btn pink" style="margin-top:8px;" onclick="uploadAlbumPhoto()">사진 + 메모 올리기</button>
     </div>
     <div class="photo-grid" id="photo-grid"></div>
   </section>
@@ -406,7 +412,7 @@
       </div>
       <div class="form-grid">
         <input type="number" step="0.01" id="rate-input" placeholder="1엔당 원화 (예: 8.40)" />
-        <button class="primary-btn" onclick="saveSettings()">설정 저장</button>
+        <button type="button" class="primary-btn" onclick="saveSettings()">설정 저장</button>
       </div>
     </div>
 
@@ -423,11 +429,11 @@
 </main>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="schedule" onclick="switchTab('schedule')"><span class="ico">📅</span>일정</button>
-  <button class="nav-btn" data-tab="ledger" onclick="switchTab('ledger')"><span class="ico">💴</span>가계부</button>
-  <button class="nav-btn" data-tab="shopping" onclick="switchTab('shopping')"><span class="ico">🛍️</span>쇼핑·면세</button>
-  <button class="nav-btn" data-tab="album" onclick="switchTab('album')"><span class="ico">📸</span>사진첩</button>
-  <button class="nav-btn" data-tab="info" onclick="switchTab('info')"><span class="ico">ℹ️</span>정보</button>
+  <button type="button" class="nav-btn active" data-tab="schedule" onclick="switchTab('schedule')"><span class="ico">📅</span>일정</button>
+  <button type="button" class="nav-btn" data-tab="ledger" onclick="switchTab('ledger')"><span class="ico">💴</span>가계부</button>
+  <button type="button" class="nav-btn" data-tab="shopping" onclick="switchTab('shopping')"><span class="ico">🛍️</span>쇼핑·면세</button>
+  <button type="button" class="nav-btn" data-tab="album" onclick="switchTab('album')"><span class="ico">📸</span>사진첩</button>
+  <button type="button" class="nav-btn" data-tab="info" onclick="switchTab('info')"><span class="ico">ℹ️</span>정보</button>
 </nav>
 
 <!-- 일정 추가/수정 모달 -->
@@ -447,8 +453,83 @@
     <input type="text" id="sch-title" placeholder="일정 제목" style="margin-bottom:8px;" />
     <textarea id="sch-note" rows="3" placeholder="상세 메모 (이동 방법, 예산 등)"></textarea>
     <div class="form-grid" style="margin-top:10px;">
-      <button class="pill-btn" style="justify-content:center;padding:10px;" onclick="closeModal('schedule-modal')">취소</button>
-      <button class="primary-btn pink" onclick="saveSchedule()">저장</button>
+      <button type="button" class="pill-btn" style="justify-content:center;padding:10px;" onclick="closeModal('schedule-modal')">취소</button>
+      <button type="button" class="primary-btn pink" onclick="saveSchedule()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 가계부 내역 수정 모달 -->
+<div class="modal-backdrop" id="expense-edit-modal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 12px;font-size:16px;">✏️ 지출 내역 수정</h3>
+    <input type="hidden" id="edit-exp-id" />
+    <div class="form-grid">
+      <select id="edit-exp-day">
+        <option value="1">Day 1 (3/10 수)</option>
+        <option value="2">Day 2 (3/11 목)</option>
+        <option value="3">Day 3 (3/12 금)</option>
+        <option value="4">Day 4 (3/13 토)</option>
+      </select>
+      <select id="edit-exp-category">
+        <option value="식비">🍜 식비</option>
+        <option value="쇼핑">🛍️ 쇼핑</option>
+        <option value="교통">🚃 교통</option>
+        <option value="숙박·입장">⛩️ 숙박·입장</option>
+        <option value="편의점·간식">🍙 편의점·간식</option>
+      </select>
+    </div>
+    <div class="form-grid">
+      <input type="text" id="edit-exp-title" placeholder="지출 내용 / 가게명" />
+      <input type="number" id="edit-exp-amount" placeholder="금액 (엔 ¥)" inputmode="numeric" />
+    </div>
+    <div class="form-grid">
+      <select id="edit-exp-payer"></select>
+      <select id="edit-exp-split">
+        <option value="shared">1/N 공동 정산 (3인)</option>
+        <option value="personal">개인 지출 (정산 제외)</option>
+      </select>
+    </div>
+    <div class="form-grid" style="margin-top:10px;">
+      <button type="button" class="pill-btn" style="justify-content:center;padding:10px;" onclick="closeModal('expense-edit-modal')">취소</button>
+      <button type="button" class="primary-btn pink" onclick="saveEditedExpense()">수정 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 쇼핑 항목 수정 모달 -->
+<div class="modal-backdrop" id="shopping-edit-modal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 12px;font-size:16px;">✏️ 쇼핑 항목 수정</h3>
+    <input type="hidden" id="edit-shop-id" />
+    <input type="text" id="edit-shop-name" placeholder="품목명" style="margin-bottom:8px;" />
+    <input type="number" id="edit-shop-price" placeholder="예상가 (엔 ¥)" inputmode="numeric" />
+    <div class="form-grid" style="margin-top:10px;">
+      <button type="button" class="pill-btn" style="justify-content:center;padding:10px;" onclick="closeModal('shopping-edit-modal')">취소</button>
+      <button type="button" class="primary-btn pink" onclick="saveEditedShopping()">수정 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 사진첩 메모 수정 모달 -->
+<div class="modal-backdrop" id="photo-edit-modal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 12px;font-size:16px;">✏️ 사진·메모 수정</h3>
+    <input type="hidden" id="edit-photo-id" />
+    <div class="form-grid">
+      <select id="edit-photo-day">
+        <option value="Day 1">Day 1 (3/10)</option>
+        <option value="Day 2">Day 2 (3/11)</option>
+        <option value="Day 3">Day 3 (3/12)</option>
+        <option value="Day 4">Day 4 (3/13)</option>
+        <option value="준비·기타">준비·기타</option>
+      </select>
+      <input type="text" id="edit-photo-title" placeholder="장소 / 제목" />
+    </div>
+    <textarea id="edit-photo-memo" rows="3" placeholder="사진 아래에 남길 메모"></textarea>
+    <div class="form-grid" style="margin-top:10px;">
+      <button type="button" class="pill-btn" style="justify-content:center;padding:10px;" onclick="closeModal('photo-edit-modal')">취소</button>
+      <button type="button" class="primary-btn pink" onclick="saveEditedPhoto()">수정 저장</button>
     </div>
   </div>
 </div>
@@ -458,25 +539,11 @@
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <h3 style="margin:0;font-size:16px;" id="rv-title">영수증 상세</h3>
-      <button class="pill-btn" onclick="closeModal('receipt-viewer-modal')">✕ 닫기</button>
+      <button type="button" class="pill-btn" onclick="closeModal('receipt-viewer-modal')">✕ 닫기</button>
     </div>
     <div id="rv-meta" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
     <div id="rv-image-wrap" style="margin-bottom:12px;text-align:center;"></div>
     <div id="rv-items-wrap" class="item-chip-list"></div>
-  </div>
-</div>
-
-<!-- 사진첩 메모 수정 모달 -->
-<div class="modal-backdrop" id="photo-edit-modal">
-  <div class="modal-box">
-    <h3 style="margin:0 0 12px;font-size:16px;">✏️ 사진 메모 수정</h3>
-    <input type="hidden" id="edit-photo-id" />
-    <input type="text" id="edit-photo-title" placeholder="장소 / 제목" style="margin-bottom:8px;" />
-    <textarea id="edit-photo-memo" rows="3" placeholder="사진 아래에 남길 메모"></textarea>
-    <div class="form-grid" style="margin-top:10px;">
-      <button class="pill-btn" style="justify-content:center;padding:10px;" onclick="closeModal('photo-edit-modal')">취소</button>
-      <button class="primary-btn pink" onclick="saveEditedPhoto()">저장</button>
-    </div>
   </div>
 </div>
 
@@ -485,15 +552,15 @@
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <h3 style="margin:0;font-size:16px;">☁️ 구글 시트 & AI 영수증 연동</h3>
-      <button class="pill-btn" onclick="closeModal('sheet-modal')">✕</button>
+      <button type="button" class="pill-btn" onclick="closeModal('sheet-modal')">✕</button>
     </div>
     <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 10px;">
       Apps Script <strong>새 배포</strong> 후 발급받은 웹 앱 URL을 입력하면 3인 실시간 동기화와 AI 영수증 분석이 함께 작동합니다.
     </p>
     <input type="url" id="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:10px;" />
     <div class="form-grid">
-      <button class="primary-btn pink" onclick="saveSheetUrl()">URL 저장 & 동기화</button>
-      <button class="pill-btn" style="justify-content:center;" onclick="resetSchedules()">기본 일정 복구</button>
+      <button type="button" class="primary-btn pink" onclick="saveSheetUrl()">URL 저장 & 동기화</button>
+      <button type="button" class="pill-btn" style="justify-content:center;" onclick="resetSchedules()">기본 일정 복구</button>
     </div>
   </div>
 </div>
@@ -543,33 +610,88 @@ function normalizeDayNumber(val) {
   return match ? Number(match[0]) : 1;
 }
 
-function repairScheduleItem(item) {
+function ensureStringId(rawId, prefix, idx) {
+  if (rawId !== undefined && rawId !== null && String(rawId).trim() !== '') {
+    return String(rawId);
+  }
+  return prefix + '_' + idx + '_' + Date.now();
+}
+
+function repairScheduleItem(item, idx = 0) {
   const day = normalizeDayNumber(item.day);
-  const fallback = DEFAULT_SCHEDULES.find(d => d.id === item.id || (d.day === day && d.time === item.time));
+  const id = ensureStringId(item.id, 'sch', idx);
+  const fallback = DEFAULT_SCHEDULES.find(d => d.id === id || (d.day === day && d.time === item.time));
   return {
     ...item,
+    id,
     day,
     time: item.time || (fallback ? fallback.time : '12:00'),
-    title: (item.title && item.title.trim()) ? item.title : (fallback ? fallback.title : '여행 일정'),
-    note: (item.note !== undefined && item.note !== null) ? item.note : (fallback ? fallback.note : '')
+    title: (item.title && String(item.title).trim()) ? String(item.title) : (fallback ? fallback.title : '여행 일정'),
+    note: (item.note !== undefined && item.note !== null) ? String(item.note) : (fallback ? fallback.note : '')
+  };
+}
+
+function normalizeExpenseItem(ex, idx = 0) {
+  const id = ensureStringId(ex.id, 'exp', idx);
+  const day = normalizeDayNumber(ex.day);
+  let payer = String(ex.payer || state.members[0]);
+  if (payer === '0' || payer === '1' || payer === '2') {
+    payer = state.members[Number(payer)] || state.members[0];
+  }
+  const splitType = (ex.splitType === 'personal' || ex.type === 'personal' || ex.isPersonal) ? 'personal' : 'shared';
+  return {
+    ...ex,
+    id,
+    day,
+    category: ex.category || '식비',
+    title: ex.title || '지출 내역',
+    amount: Math.round(Number(ex.amount) || 0),
+    payer,
+    splitType,
+    items: Array.isArray(ex.items) ? ex.items : []
+  };
+}
+
+function normalizeShoppingItem(it, idx = 0) {
+  return {
+    ...it,
+    id: ensureStringId(it.id, 'shop', idx),
+    name: it.name || it.title || '쇼핑 품목',
+    price: Math.round(Number(it.price) || 0),
+    bought: Boolean(it.bought)
+  };
+}
+
+function normalizePhotoItem(p, idx = 0) {
+  const rawImg = p.dataUrl || p.image || p.img || p.url || p.src || '';
+  const validImg = (typeof rawImg === 'string' && (rawImg.startsWith('data:image/') || rawImg.startsWith('http'))) ? rawImg : '';
+  return {
+    ...p,
+    id: ensureStringId(p.id, 'ph', idx),
+    day: p.day || '준비·기타',
+    title: p.title || '여행 기록',
+    memo: p.memo || p.note || '',
+    dataUrl: validImg
   };
 }
 
 function loadLocalState() {
   try {
     const saved = JSON.parse(localStorage.getItem('osaka_trip_state_v3') || 'null');
-    if (saved) {
-      state = { ...state, ...saved };
-    }
+    if (saved) state = { ...state, ...saved };
   } catch (e) {}
-  if (!Array.isArray(state.schedules) || state.schedules.length === 0) {
-    state.schedules = DEFAULT_SCHEDULES.map(s => ({ ...s, done: false, updatedAt: 1 }));
-  } else {
-    state.schedules = state.schedules.map(repairScheduleItem);
-  }
+
   if (!Array.isArray(state.members) || state.members.length !== 3) {
     state.members = ['정민', '동생1', '동생2'];
   }
+  if (!Array.isArray(state.schedules) || state.schedules.length === 0) {
+    state.schedules = DEFAULT_SCHEDULES.map(s => ({ ...s, done: false, updatedAt: 1 }));
+  } else {
+    state.schedules = state.schedules.map((s, i) => repairScheduleItem(s, i));
+  }
+  state.expenses = Array.isArray(state.expenses) ? state.expenses.map((e, i) => normalizeExpenseItem(e, i)) : [];
+  state.shopping = Array.isArray(state.shopping) ? state.shopping.map((s, i) => normalizeShoppingItem(s, i)) : [];
+  state.photos = Array.isArray(state.photos) ? state.photos.map((p, i) => normalizePhotoItem(p, i)) : [];
 }
 
 function saveLocalState() {
@@ -607,6 +729,7 @@ function selectDay(day) {
   renderSchedule();
 }
 
+/* ================= 1. 일정 ================= */
 function renderSchedule() {
   const meta = DAY_META[state.currentDay];
   document.getElementById('day-subtitle').textContent = meta.sub;
@@ -623,22 +746,22 @@ function renderSchedule() {
   }
   wrap.innerHTML = list.map(item => `
     <div class="schedule-item ${item.done ? 'done' : ''}">
-      <button class="check-circle" onclick="toggleScheduleDone('${item.id}')">${item.done ? '✓' : ''}</button>
+      <button type="button" class="check-circle" onclick="toggleScheduleDone('${escapeAttr(item.id)}')">${item.done ? '✓' : ''}</button>
       <div class="schedule-body">
         <span class="time-chip">${escapeHtml(item.time)}</span>
         <h4 class="schedule-title">${escapeHtml(item.title)}</h4>
         ${item.note ? `<p class="schedule-note">${escapeHtml(item.note)}</p>` : ''}
       </div>
-      <div class="icon-actions">
-        <button class="icon-btn" onclick="openScheduleModal('${item.id}')">✏️</button>
-        <button class="icon-btn" onclick="deleteSchedule('${item.id}')">✕</button>
+      <div class="action-row">
+        <button type="button" class="act-btn" onclick="openScheduleModal('${escapeAttr(item.id)}')">수정</button>
+        <button type="button" class="act-btn del" onclick="deleteSchedule('${escapeAttr(item.id)}')">삭제</button>
       </div>
     </div>
   `).join('');
 }
 
 function toggleScheduleDone(id) {
-  const item = state.schedules.find(s => s.id === id);
+  const item = state.schedules.find(s => String(s.id) === String(id));
   if (!item) return;
   item.done = !item.done;
   item.updatedAt = Date.now();
@@ -650,7 +773,8 @@ function toggleScheduleDone(id) {
 function openScheduleModal(id = '') {
   document.getElementById('edit-sch-id').value = id;
   if (id) {
-    const item = state.schedules.find(s => s.id === id);
+    const item = state.schedules.find(s => String(s.id) === String(id));
+    if (!item) return;
     document.getElementById('schedule-modal-title').textContent = '일정 수정';
     document.getElementById('sch-day').value = item.day;
     document.getElementById('sch-time').value = item.time;
@@ -675,7 +799,7 @@ function saveSchedule() {
   if (!title) return showToast('일정 제목을 입력해 주세요');
 
   if (id) {
-    const idx = state.schedules.findIndex(s => s.id === id);
+    const idx = state.schedules.findIndex(s => String(s.id) === String(id));
     if (idx > -1) state.schedules[idx] = { ...state.schedules[idx], day, time, title, note, updatedAt: Date.now() };
   } else {
     state.schedules.push({ id: 'sch_' + Date.now(), day, time, title, note, done: false, updatedAt: Date.now() });
@@ -684,19 +808,21 @@ function saveSchedule() {
   saveLocalState();
   renderSchedule();
   pushSync();
+  showToast('일정이 저장되었습니다');
 }
 
 function deleteSchedule(id) {
-  const item = state.schedules.find(s => s.id === id);
+  const item = state.schedules.find(s => String(s.id) === String(id));
   if (!item) return;
   item.deleted = true;
   item.updatedAt = Date.now();
   saveLocalState();
   renderSchedule();
   pushSync();
+  showToast('일정이 삭제되었습니다');
 }
 
-/* ================= AI 영수증 스캔 & 가계부 ================= */
+/* ================= 2. AI 영수증 스캔 & 가계부 ================= */
 function compressImageFile(file, maxWidth = 1024, quality = 0.78) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -789,11 +915,11 @@ function renderDraftItems() {
   box.style.display = 'block';
   listEl.innerHTML = draftItems.map((it, idx) => `
     <div class="item-row-edit" style="gap:6px;">
-      <input type="text" value="${escapeHtml(it.name || '')}" placeholder="품목명" style="padding:5px 7px;font-size:12px;"
+      <input type="text" value="${escapeHtml(it.name || '')}" placeholder="품목명" style="padding:6px 8px;font-size:12px;"
         onchange="draftItems[${idx}].name = this.value" />
-      <input type="number" value="${Number(it.price) || 0}" placeholder="¥" style="width:84px;padding:5px 7px;font-size:12px;"
+      <input type="number" value="${Number(it.price) || 0}" placeholder="¥" style="width:84px;padding:6px 8px;font-size:12px;"
         onchange="draftItems[${idx}].price = Number(this.value) || 0" />
-      <button type="button" class="icon-btn" onclick="draftItems.splice(${idx},1);renderDraftItems()">✕</button>
+      <button type="button" class="act-btn del" onclick="draftItems.splice(${idx},1);renderDraftItems()">삭제</button>
     </div>
   `).join('');
 }
@@ -843,22 +969,64 @@ function saveExpense() {
   showToast('가계부에 저장되었습니다 💴');
 }
 
+function openExpenseEditModal(id) {
+  const ex = state.expenses.find(e => String(e.id) === String(id));
+  if (!ex) return;
+  document.getElementById('edit-exp-id').value = ex.id;
+  document.getElementById('edit-exp-day').value = normalizeDayNumber(ex.day);
+  document.getElementById('edit-exp-category').value = ex.category || '식비';
+  document.getElementById('edit-exp-title').value = ex.title || '';
+  document.getElementById('edit-exp-amount').value = ex.amount || 0;
+
+  const payerSel = document.getElementById('edit-exp-payer');
+  payerSel.innerHTML = state.members.map(m => `<option value="${escapeHtml(m)}">결제: ${escapeHtml(m)}</option>`).join('');
+  payerSel.value = state.members.includes(ex.payer) ? ex.payer : state.members[0];
+
+  document.getElementById('edit-exp-split').value = ex.splitType === 'personal' ? 'personal' : 'shared';
+  document.getElementById('expense-edit-modal').classList.add('open');
+}
+
+function saveEditedExpense() {
+  const id = document.getElementById('edit-exp-id').value;
+  const ex = state.expenses.find(e => String(e.id) === String(id));
+  if (!ex) return;
+
+  const title = document.getElementById('edit-exp-title').value.trim();
+  const amount = Math.round(Number(document.getElementById('edit-exp-amount').value) || 0);
+  if (!title || amount <= 0) return showToast('내용과 금액을 정확히 입력해 주세요');
+
+  ex.day = Number(document.getElementById('edit-exp-day').value);
+  ex.category = document.getElementById('edit-exp-category').value;
+  ex.title = title;
+  ex.amount = amount;
+  ex.payer = document.getElementById('edit-exp-payer').value;
+  ex.splitType = document.getElementById('edit-exp-split').value;
+  ex.updatedAt = Date.now();
+
+  closeModal('expense-edit-modal');
+  saveLocalState();
+  renderLedger();
+  pushSync();
+  showToast('지출 내역이 수정되었습니다 ✏️');
+}
+
 function deleteExpense(id) {
-  const item = state.expenses.find(e => e.id === id);
+  const item = state.expenses.find(e => String(e.id) === String(id));
   if (!item) return;
   item.deleted = true;
   item.updatedAt = Date.now();
   saveLocalState();
   renderLedger();
   pushSync();
+  showToast('지출 내역이 삭제되었습니다');
 }
 
 function openReceiptViewer(id) {
-  const ex = state.expenses.find(e => e.id === id);
+  const ex = state.expenses.find(e => String(e.id) === String(id));
   if (!ex) return;
   document.getElementById('rv-title').textContent = ex.title;
   const krw = Math.round(ex.amount * state.exchangeRate).toLocaleString();
-  document.getElementById('rv-meta').textContent = `Day ${ex.day} · ${ex.category} · 결제: ${ex.payer} · 총 ¥${ex.amount.toLocaleString()} (약 ${krw}원)`;
+  document.getElementById('rv-meta').textContent = `Day ${normalizeDayNumber(ex.day)} · ${ex.category} · 결제: ${ex.payer} · 총 ¥${ex.amount.toLocaleString()} (약 ${krw}원)`;
 
   const imgWrap = document.getElementById('rv-image-wrap');
   if (ex.receiptUrl) {
@@ -935,24 +1103,28 @@ function renderLedger() {
   listWrap.innerHTML = activeExpenses.map(ex => {
     const hasReceipt = Boolean(ex.receiptUrl || (ex.items && ex.items.length));
     const krw = Math.round((Number(ex.amount) || 0) * state.exchangeRate).toLocaleString();
+    const dayNum = normalizeDayNumber(ex.day);
     return `
       <div class="expense-card">
         <div style="min-width:0;flex:1;">
-          <small style="font-size:11px;color:var(--muted);">Day ${ex.day} · ${escapeHtml(ex.category)} · ${escapeHtml(ex.payer)} (${ex.splitType === 'personal' ? '개인' : '1/N'})</small>
-          <div style="font-size:14px;font-weight:700;color:var(--navy);margin-top:2px;">${escapeHtml(ex.title)}</div>
-          ${hasReceipt ? `<button class="receipt-tag" onclick="openReceiptViewer('${ex.id}')">🧾 영수증·품목 보기 (${(ex.items || []).length}개)</button>` : ''}
+          <small style="font-size:11px;color:var(--muted);">Day ${dayNum} · ${escapeHtml(ex.category)} · ${escapeHtml(ex.payer)} (${ex.splitType === 'personal' ? '개인' : '1/N'})</small>
+          <div style="font-size:14px;font-weight:800;color:var(--navy);margin-top:2px;">${escapeHtml(ex.title)}</div>
+          ${hasReceipt ? `<button type="button" class="receipt-tag" onclick="openReceiptViewer('${escapeAttr(ex.id)}')">🧾 영수증·품목 보기 (${(ex.items || []).length}개)</button>` : ''}
         </div>
         <div style="text-align:right;flex-shrink:0;">
           <strong style="font-size:15px;color:var(--navy);display:block;">¥${Number(ex.amount).toLocaleString()}</strong>
-          <small style="font-size:11px;color:var(--muted);">약 ${krw}원</small>
-          <div><button class="icon-btn" style="margin-top:4px;" onclick="deleteExpense('${ex.id}')">✕</button></div>
+          <small style="font-size:11px;color:var(--muted);display:block;margin-bottom:6px;">약 ${krw}원</small>
+          <div class="action-row">
+            <button type="button" class="act-btn" onclick="openExpenseEditModal('${escapeAttr(ex.id)}')">수정</button>
+            <button type="button" class="act-btn del" onclick="deleteExpense('${escapeAttr(ex.id)}')">삭제</button>
+          </div>
         </div>
       </div>
     `;
   }).join('');
 }
 
-/* ================= 쇼핑·면세 ================= */
+/* ================= 3. 쇼핑·면세 ================= */
 function addShoppingItem() {
   const name = document.getElementById('shop-name').value.trim();
   const price = Math.round(Number(document.getElementById('shop-price').value) || 0);
@@ -963,6 +1135,32 @@ function addShoppingItem() {
   saveLocalState();
   renderShopping();
   pushSync();
+  showToast('쇼핑 항목이 추가되었습니다');
+}
+
+function openShoppingEditModal(id) {
+  const it = state.shopping.find(s => String(s.id) === String(id));
+  if (!it) return;
+  document.getElementById('edit-shop-id').value = it.id;
+  document.getElementById('edit-shop-name').value = it.name || '';
+  document.getElementById('edit-shop-price').value = it.price || '';
+  document.getElementById('shopping-edit-modal').classList.add('open');
+}
+
+function saveEditedShopping() {
+  const id = document.getElementById('edit-shop-id').value;
+  const it = state.shopping.find(s => String(s.id) === String(id));
+  if (!it) return;
+  const name = document.getElementById('edit-shop-name').value.trim();
+  if (!name) return showToast('품목명을 입력해 주세요');
+  it.name = name;
+  it.price = Math.round(Number(document.getElementById('edit-shop-price').value) || 0);
+  it.updatedAt = Date.now();
+  closeModal('shopping-edit-modal');
+  saveLocalState();
+  renderShopping();
+  pushSync();
+  showToast('쇼핑 항목이 수정되었습니다 ✏️');
 }
 
 function renderShopping() {
@@ -974,18 +1172,21 @@ function renderShopping() {
   }
   wrap.innerHTML = items.map(it => `
     <div class="schedule-item ${it.bought ? 'done' : ''}">
-      <button class="check-circle" onclick="toggleShopBought('${it.id}')">${it.bought ? '✓' : ''}</button>
+      <button type="button" class="check-circle" onclick="toggleShopBought('${escapeAttr(it.id)}')">${it.bought ? '✓' : ''}</button>
       <div class="schedule-body">
         <h4 class="schedule-title">${escapeHtml(it.name)}</h4>
         <p class="schedule-note">${it.price ? `예상 ¥${it.price.toLocaleString()} (약 ${Math.round(it.price * state.exchangeRate).toLocaleString()}원)` : '가격 미정'}</p>
       </div>
-      <button class="icon-btn" onclick="deleteShopItem('${it.id}')">✕</button>
+      <div class="action-row">
+        <button type="button" class="act-btn" onclick="openShoppingEditModal('${escapeAttr(it.id)}')">수정</button>
+        <button type="button" class="act-btn del" onclick="deleteShopItem('${escapeAttr(it.id)}')">삭제</button>
+      </div>
     </div>
   `).join('');
 }
 
 function toggleShopBought(id) {
-  const it = state.shopping.find(s => s.id === id);
+  const it = state.shopping.find(s => String(s.id) === String(id));
   if (!it) return;
   it.bought = !it.bought;
   it.updatedAt = Date.now();
@@ -995,24 +1196,25 @@ function toggleShopBought(id) {
 }
 
 function deleteShopItem(id) {
-  const it = state.shopping.find(s => s.id === id);
+  const it = state.shopping.find(s => String(s.id) === String(id));
   if (!it) return;
   it.deleted = true;
   it.updatedAt = Date.now();
   saveLocalState();
   renderShopping();
   pushSync();
+  showToast('쇼핑 항목이 삭제되었습니다');
 }
 
-/* ================= 사진첩 ================= */
+/* ================= 4. 사진첩 ================= */
 async function uploadAlbumPhoto() {
   const file = document.getElementById('photo-file').files?.[0];
   const day = document.getElementById('photo-day').value;
   const title = document.getElementById('photo-title').value.trim() || '오사카·교토 기록';
   const memo = document.getElementById('photo-memo').value.trim();
-  if (!file) return showToast('사진 파일을 선택해 주세요');
+  if (!file && !memo) return showToast('사진 파일 또는 메모를 입력해 주세요');
 
-  const dataUrl = await compressImageFile(file, 640, 0.62);
+  const dataUrl = file ? await compressImageFile(file, 640, 0.62) : '';
   state.photos.unshift({ id: 'ph_' + Date.now(), day, title, memo, dataUrl, updatedAt: Date.now() });
   document.getElementById('photo-file').value = '';
   document.getElementById('photo-title').value = '';
@@ -1020,13 +1222,14 @@ async function uploadAlbumPhoto() {
   saveLocalState();
   renderAlbum();
   pushSync();
-  showToast('사진과 메모가 등록되었습니다 📸');
+  showToast('사진·메모가 등록되었습니다 📸');
 }
 
 function openPhotoEditModal(id) {
-  const p = state.photos.find(x => x.id === id);
+  const p = state.photos.find(x => String(x.id) === String(id));
   if (!p) return;
   document.getElementById('edit-photo-id').value = p.id;
+  document.getElementById('edit-photo-day').value = p.day || '준비·기타';
   document.getElementById('edit-photo-title').value = p.title || '';
   document.getElementById('edit-photo-memo').value = p.memo || '';
   document.getElementById('photo-edit-modal').classList.add('open');
@@ -1034,8 +1237,9 @@ function openPhotoEditModal(id) {
 
 function saveEditedPhoto() {
   const id = document.getElementById('edit-photo-id').value;
-  const p = state.photos.find(x => x.id === id);
+  const p = state.photos.find(x => String(x.id) === String(id));
   if (!p) return;
+  p.day = document.getElementById('edit-photo-day').value;
   p.title = document.getElementById('edit-photo-title').value.trim() || p.title;
   p.memo = document.getElementById('edit-photo-memo').value.trim();
   p.updatedAt = Date.now();
@@ -1055,44 +1259,57 @@ function renderAlbum() {
   }
   grid.innerHTML = items.map(p => `
     <div class="photo-card">
-      <img src="${p.dataUrl}" alt="${escapeHtml(p.title)}" />
+      ${p.dataUrl ? `<img src="${escapeHtml(p.dataUrl)}" alt="${escapeHtml(p.title)}" onerror="this.style.display='none'" />` : ''}
       <div class="photo-meta">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="badge">${escapeHtml(p.day)}</span>
-          <div class="icon-actions">
-            <button class="icon-btn" onclick="openPhotoEditModal('${p.id}')">✏️</button>
-            <button class="icon-btn" onclick="deletePhoto('${p.id}')">✕</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="badge">${escapeHtml(p.day || '기록')}</span>
+          <div class="action-row">
+            <button type="button" class="act-btn" onclick="openPhotoEditModal('${escapeAttr(p.id)}')">수정</button>
+            <button type="button" class="act-btn del" onclick="deletePhoto('${escapeAttr(p.id)}')">삭제</button>
           </div>
         </div>
-        <h4 style="margin:6px 0 4px;font-size:14px;">${escapeHtml(p.title)}</h4>
-        <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.5;">${escapeHtml(p.memo || '메모 없음')}</p>
+        <h4 style="margin:8px 0 4px;font-size:14px;">${escapeHtml(p.title)}</h4>
+        <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.5;white-space:pre-line;">${escapeHtml(p.memo || '메모 없음')}</p>
       </div>
     </div>
   `).join('');
 }
 
 function deletePhoto(id) {
-  const p = state.photos.find(x => x.id === id);
+  const p = state.photos.find(x => String(x.id) === String(id));
   if (!p) return;
   p.deleted = true;
   p.updatedAt = Date.now();
   saveLocalState();
   renderAlbum();
   pushSync();
+  showToast('사진·메모가 삭제되었습니다');
 }
 
-/* ================= 설정 & 구글 시트 동기화 ================= */
+/* ================= 5. 설정 & 구글 시트 동기화 ================= */
 function saveSettings() {
+  const oldMembers = [...state.members];
   const m0 = document.getElementById('member-0').value.trim() || '정민';
   const m1 = document.getElementById('member-1').value.trim() || '동생1';
   const m2 = document.getElementById('member-2').value.trim() || '동생2';
   const rate = Number(document.getElementById('rate-input').value) || 8.40;
-  state.members = [m0, m1, m2];
+  const newMembers = [m0, m1, m2];
+
+  // 멤버 이름 변경 시 기존 가계부 결제자 이름도 자동 연동
+  state.expenses.forEach(ex => {
+    const oldIdx = oldMembers.indexOf(ex.payer);
+    if (oldIdx > -1) {
+      ex.payer = newMembers[oldIdx];
+      ex.updatedAt = Date.now();
+    }
+  });
+
+  state.members = newMembers;
   state.exchangeRate = rate;
   saveLocalState();
   renderAll();
   pushSync();
-  showToast('설정이 저장되었습니다');
+  showToast('멤버 및 환율 설정이 저장되었습니다 ✅');
 }
 
 function openSheetModal() {
@@ -1104,7 +1321,7 @@ function saveSheetUrl() {
   state.sheetUrl = document.getElementById('sheet-url-input').value.trim();
   localStorage.setItem('osaka_sheet_url', state.sheetUrl);
   closeModal('sheet-modal');
-  syncNow();
+  syncNow(true);
 }
 
 function resetSchedules() {
@@ -1116,7 +1333,7 @@ function resetSchedules() {
   showToast('기본 일정이 복구되었습니다');
 }
 
-async function syncNow() {
+async function syncNow(forceSettingsRefresh = false) {
   if (!state.sheetUrl) return;
   setSyncStatus('syncing', '동기화 중');
   try {
@@ -1127,18 +1344,28 @@ async function syncNow() {
     });
     const json = await res.json();
     if (json.ok && json.data) {
-      state.members = json.data.members || state.members;
-      state.exchangeRate = json.data.exchangeRate || state.exchangeRate;
-      if (Array.isArray(json.data.schedules) && json.data.schedules.length) {
-        state.schedules = json.data.schedules.map(repairScheduleItem);
+      if (Array.isArray(json.data.members) && json.data.members.length === 3) {
+        state.members = json.data.members;
       }
-      if (Array.isArray(json.data.expenses)) state.expenses = json.data.expenses;
-      if (Array.isArray(json.data.shopping)) state.shopping = json.data.shopping;
-      if (Array.isArray(json.data.photos)) state.photos = json.data.photos;
+      if (json.data.exchangeRate) state.exchangeRate = json.data.exchangeRate;
+      if (Array.isArray(json.data.schedules) && json.data.schedules.length) {
+        state.schedules = json.data.schedules.map((s, i) => repairScheduleItem(s, i));
+      }
+      if (Array.isArray(json.data.expenses)) {
+        state.expenses = json.data.expenses.map((e, i) => normalizeExpenseItem(e, i));
+      }
+      if (Array.isArray(json.data.shopping)) {
+        state.shopping = json.data.shopping.map((s, i) => normalizeShoppingItem(s, i));
+      }
+      if (Array.isArray(json.data.photos)) {
+        state.photos = json.data.photos.map((p, i) => normalizePhotoItem(p, i));
+      }
       if (json.data.settlementChecks) state.settlementChecks = json.data.settlementChecks;
+
       saveLocalState();
-      renderAll();
+      renderAll(forceSettingsRefresh || state.currentTab !== 'info');
       setSyncStatus('online', '실시간 연동');
+      if (forceSettingsRefresh) showToast('시트 동기화 완료 ☁️');
     }
   } catch (e) {
     setSyncStatus('offline', '오프라인');
@@ -1175,11 +1402,17 @@ function escapeHtml(str) {
   }[m]));
 }
 
-function renderAll() {
-  document.getElementById('member-0').value = state.members[0];
-  document.getElementById('member-1').value = state.members[1];
-  document.getElementById('member-2').value = state.members[2];
-  document.getElementById('rate-input').value = state.exchangeRate;
+function escapeAttr(str) {
+  return String(str || '').replace(/['"\\]/g, m => ({ "'": "\\'", '"': '&quot;', '\\': '\\\\' }[m]));
+}
+
+function renderAll(updateInputs = true) {
+  if (updateInputs) {
+    document.getElementById('member-0').value = state.members[0];
+    document.getElementById('member-1').value = state.members[1];
+    document.getElementById('member-2').value = state.members[2];
+    document.getElementById('rate-input').value = state.exchangeRate;
+  }
   renderSchedule();
   renderLedger();
   renderShopping();
@@ -1187,8 +1420,8 @@ function renderAll() {
 }
 
 loadLocalState();
-renderAll();
-if (state.sheetUrl) syncNow();
+renderAll(true);
+if (state.sheetUrl) syncNow(true);
 </script>
 </body>
 </html>
