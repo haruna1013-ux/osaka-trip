@@ -270,6 +270,27 @@
           </div>
           <input type="text" id="sch-title" placeholder="일정 제목 (예: 도톤보리 저녁 식사)" required class="w-full text-xs font-bold bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-brand-indigo" />
           <textarea id="sch-note" rows="2" placeholder="메모 (이동 방법, 예산, 영업시간 등)" class="w-full text-xs bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:border-brand-indigo"></textarea>
+
+          <!-- 워드(.doc, .docx) 파일 첨부 영역 -->
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="sch-word-file" class="cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-brand-indigoLight text-brand-indigo hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg transition">
+                <span>📄 워드 파일 첨부 (.doc, .docx)</span>
+              </label>
+              <span class="text-[10px] text-slate-400">최대 1.5MB</span>
+            </div>
+            <input type="file" id="sch-word-file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="handleScheduleWordFile(event)" class="hidden" />
+            <div id="sch-word-preview" class="hidden items-center justify-between gap-2 bg-white border border-indigo-200/80 rounded-lg px-2.5 py-1.5 text-xs">
+              <div class="min-w-0">
+                <p id="sch-word-filename" class="font-bold text-slate-800 truncate"></p>
+                <p id="sch-word-filesize" class="text-[10px] text-slate-400"></p>
+              </div>
+              <button type="button" onclick="clearScheduleDraftWordFile()" class="text-[11px] font-bold text-rose-500 hover:bg-rose-50 px-2 py-1 rounded-md shrink-0">
+                제거 ✕
+              </button>
+            </div>
+          </div>
+
           <button type="submit" class="w-full bg-brand-indigo hover:bg-slate-800 text-white text-xs font-extrabold py-2.5 rounded-xl shadow-xs transition">
             일정 저장하기
           </button>
@@ -930,6 +951,7 @@
     };
 
     let draftReceiptItems = [];
+    let draftScheduleWordFile = null;
     let lastSyncedFingerprint = '';
 
     // =========================================================
@@ -1219,6 +1241,16 @@
             </div>
             <h3 class="text-sm font-extrabold mt-1 leading-snug ${item.done ? 'text-slate-400 line-through' : 'text-slate-900'}">${escapeHtml(item.title)}</h3>
             ${item.note ? `<p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
+            ${item.wordFile && item.wordFile.name ? `
+              <div class="mt-2 inline-flex items-center gap-1.5 bg-brand-indigoLight/80 border border-indigo-200/70 rounded-xl px-2.5 py-1.5 max-w-full">
+                <span class="text-xs shrink-0">📄</span>
+                <button type="button" onclick="downloadScheduleWordFile('${escapeAttr(item.id)}')" class="text-[11px] font-extrabold text-brand-indigo hover:underline truncate max-w-[180px]" title="워드 파일 다운로드">
+                  ${escapeHtml(item.wordFile.name)}
+                </button>
+                <span class="text-[10px] text-slate-400 shrink-0">${item.wordFile.sizeLabel ? `(${escapeHtml(item.wordFile.sizeLabel)})` : ''}</span>
+                <button type="button" onclick="removeScheduleWordFile('${escapeAttr(item.id)}')" class="text-[10px] text-slate-400 hover:text-rose-500 ml-0.5 shrink-0" title="첨부파일 삭제">✕</button>
+              </div>
+            ` : ''}
           </div>
         </div>
       `).join('');
@@ -1246,6 +1278,7 @@
         document.getElementById('sch-minute').value = (parts[1] || '00').padStart(2, '0');
         document.getElementById('sch-title').value = item.title || '';
         document.getElementById('sch-note').value = item.note || '';
+        setScheduleDraftWordFile(item.wordFile || null);
       } else {
         document.getElementById('schedule-form-title').textContent = '🗓️ 새 일정 추가';
         document.getElementById('edit-sch-id').value = '';
@@ -1254,13 +1287,102 @@
         document.getElementById('sch-minute').value = '00';
         document.getElementById('sch-title').value = '';
         document.getElementById('sch-note').value = '';
+        setScheduleDraftWordFile(null);
       }
       form.classList.remove('hidden');
       document.getElementById('sch-title').focus();
     }
 
+    function setScheduleDraftWordFile(fileObj) {
+      draftScheduleWordFile = fileObj ? { ...fileObj } : null;
+      const preview = document.getElementById('sch-word-preview');
+      const nameEl = document.getElementById('sch-word-filename');
+      const sizeEl = document.getElementById('sch-word-filesize');
+      const inputEl = document.getElementById('sch-word-file');
+      if (inputEl) inputEl.value = '';
+
+      if (draftScheduleWordFile && draftScheduleWordFile.name) {
+        if (nameEl) nameEl.textContent = draftScheduleWordFile.name;
+        if (sizeEl) sizeEl.textContent = draftScheduleWordFile.sizeLabel || '워드 문서';
+        if (preview) {
+          preview.classList.remove('hidden');
+          preview.classList.add('flex');
+        }
+      } else if (preview) {
+        preview.classList.add('hidden');
+        preview.classList.remove('flex');
+      }
+    }
+
+    function clearScheduleDraftWordFile() {
+      setScheduleDraftWordFile(null);
+      showToast('첨부된 워드 파일이 제거되었습니다', '📄');
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes || bytes <= 0) return '0KB';
+      if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))}KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
+    }
+
+    function handleScheduleWordFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const isWordExt = /\.(doc|docx)$/i.test(file.name);
+      if (!isWordExt) {
+        event.target.value = '';
+        return showToast('.doc 또는 .docx 워드 파일만 첨부할 수 있어요', '⚠️');
+      }
+
+      const maxBytes = 1.5 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        event.target.value = '';
+        return showToast('파일 용량이 1.5MB를 초과합니다', '⚠️');
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setScheduleDraftWordFile({
+          name: file.name,
+          type: file.type || 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          size: file.size,
+          sizeLabel: formatFileSize(file.size),
+          dataUrl: e.target.result,
+          updatedAt: Date.now()
+        });
+        showToast(`"${file.name}" 파일이 준비되었습니다`, '📄');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadScheduleWordFile(scheduleId) {
+      const item = state.schedules.find(s => String(s.id) === String(scheduleId));
+      if (!item || !item.wordFile || !item.wordFile.dataUrl) {
+        return showToast('다운로드할 워드 파일 데이터가 없습니다', '⚠️');
+      }
+      const link = document.createElement('a');
+      link.href = item.wordFile.dataUrl;
+      link.download = item.wordFile.name || 'schedule.docx';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`"${item.wordFile.name}" 다운로드를 시작합니다`, '⬇️');
+    }
+
+    function removeScheduleWordFile(scheduleId) {
+      const item = state.schedules.find(s => String(s.id) === String(scheduleId));
+      if (!item) return;
+      delete item.wordFile;
+      item.updatedAt = Date.now();
+      saveState(true);
+      renderSchedule();
+      showToast('일정에서 워드 파일이 삭제되었습니다', '🗑️');
+    }
+
     function closeScheduleForm() {
       document.getElementById('edit-sch-id').value = '';
+      setScheduleDraftWordFile(null);
       document.getElementById('schedule-form').classList.add('hidden');
     }
 
@@ -1271,16 +1393,20 @@
       const time = `${document.getElementById('sch-hour').value}:${document.getElementById('sch-minute').value}`;
       const title = document.getElementById('sch-title').value.trim();
       const note = document.getElementById('sch-note').value.trim();
+      const wordFile = draftScheduleWordFile ? { ...draftScheduleWordFile } : undefined;
       if (!title) return;
 
       if (editId) {
         const idx = state.schedules.findIndex(s => String(s.id) === String(editId));
         if (idx > -1) {
-          state.schedules[idx] = { ...state.schedules[idx], day, time, title, note, updatedAt: Date.now() };
+          const updated = { ...state.schedules[idx], day, time, title, note, updatedAt: Date.now() };
+          if (wordFile) updated.wordFile = wordFile;
+          else delete updated.wordFile;
+          state.schedules[idx] = updated;
         }
         showToast('일정이 수정되었습니다', '✏️');
       } else {
-        state.schedules.push({
+        const created = {
           id: generateUniqueId('sch'),
           day,
           time,
@@ -1288,7 +1414,9 @@
           note,
           done: false,
           updatedAt: Date.now()
-        });
+        };
+        if (wordFile) created.wordFile = wordFile;
+        state.schedules.push(created);
         showToast('새 일정이 추가되었습니다', '🗓️');
       }
 
